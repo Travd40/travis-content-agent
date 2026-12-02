@@ -1,5 +1,5 @@
 {
-  "total_posts": 202,
+  "total_posts": 203,
   "history": [
     {
       "post_number": 1,
@@ -3884,6 +3884,29 @@
       "youtube_result": {
         "video_id": "bV_84Lbn-dw",
         "url": "https://www.youtube.com/watch?v=bV_84Lbn-dw"
+      }
+    },
+    {
+      "post_number": 203,
+      "timestamp": "2026-12-02T11:35:33.085906",
+      "category": "COMMUNICATION",
+      "tip": "Agreement without action is just a smoother way to dismiss her. She hears the words and feels nothing changed.",
+      "hook": "Why does she get more upset when I agree with her?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0203_COMMUNICATION.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0203_COMMUNICATION_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "id": "18128512690930243",
+          "container_id": "18587247664077598"
+        },
+        "facebook": {
+          "id": "1107318955759981"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0203_COMMUNICATION.mp4"
+      },
+      "youtube_result": {
+        "video_id": "uS2GK-lWjOc",
+        "url": "https://www.youtube.com/watch?v=uS2GK-lWjOc"
       }
     }
   ]
