@@ -1,5 +1,5 @@
 {
-  "total_posts": 203,
+  "total_posts": 204,
   "history": [
     {
       "post_number": 1,
@@ -3907,6 +3907,29 @@
       "youtube_result": {
         "video_id": "uS2GK-lWjOc",
         "url": "https://www.youtube.com/watch?v=uS2GK-lWjOc"
+      }
+    },
+    {
+      "post_number": 204,
+      "timestamp": "2026-12-03T15:30:49.061279",
+      "category": "TRUST & SAFETY",
+      "tip": "Report the change she didn't ask about. Unprompted updates prove the work is happening without her supervision.",
+      "hook": "Why does she still feel unsafe after I changed?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0204_TRUST_and_SAFETY.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0204_TRUST_and_SAFETY_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "id": "17965444659000785",
+          "container_id": "18587488786077598"
+        },
+        "facebook": {
+          "id": "1432479628874895"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0204_TRUST_and_SAFETY.mp4"
+      },
+      "youtube_result": {
+        "video_id": "vxsMMTycPrw",
+        "url": "https://www.youtube.com/watch?v=vxsMMTycPrw"
       }
     }
   ]
