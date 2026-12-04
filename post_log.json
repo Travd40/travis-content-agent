@@ -1,5 +1,5 @@
 {
-  "total_posts": 204,
+  "total_posts": 205,
   "history": [
     {
       "post_number": 1,
@@ -3930,6 +3930,29 @@
       "youtube_result": {
         "video_id": "vxsMMTycPrw",
         "url": "https://www.youtube.com/watch?v=vxsMMTycPrw"
+      }
+    },
+    {
+      "post_number": 205,
+      "timestamp": "2026-12-04T21:21:09.920395",
+      "category": "MEN'S COACHING",
+      "tip": "His quiet isn't rejection \u2014 it's the only regulation tool he was ever taught.",
+      "hook": "Why does he stop responding the second I get upset?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0205_MENS_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0205_MENS_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "id": "18149308537588227",
+          "container_id": "18587754013077598"
+        },
+        "facebook": {
+          "id": "1763910108010511"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0205_MENS_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "UnoIZ4MYyPw",
+        "url": "https://www.youtube.com/watch?v=UnoIZ4MYyPw"
       }
     }
   ]
