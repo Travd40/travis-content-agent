@@ -1,5 +1,5 @@
 {
-  "total_posts": 205,
+  "total_posts": 206,
   "history": [
     {
       "post_number": 1,
@@ -3953,6 +3953,28 @@
       "youtube_result": {
         "video_id": "UnoIZ4MYyPw",
         "url": "https://www.youtube.com/watch?v=UnoIZ4MYyPw"
+      }
+    },
+    {
+      "post_number": 206,
+      "timestamp": "2026-12-05T21:09:51.383091",
+      "category": "MEN'S COACHING",
+      "tip": "Put down the second screen. Divided attention tells her she's competing with your phone for your presence.",
+      "hook": "Why does she keep asking if I'm really listening?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0206_MENS_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0206_MENS_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AxQ6C3FUzsZCwql1u9G6tcN\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A9gdJDFayCuzc0Gbgljzj_9\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0206_MENS_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "rhx--jxig8g",
+        "url": "https://www.youtube.com/watch?v=rhx--jxig8g"
       }
     }
   ]
