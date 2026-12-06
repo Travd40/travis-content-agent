@@ -2,10 +2,12 @@ name: Daily Coaching Post
 
 on:
   schedule:
-    # 9 AM Eastern = 13:00 UTC (during EST/winter) or 14:00 UTC (during EDT/summer).
-    # Using 13:00 UTC year-round = 9 AM EST in winter, 9 AM EDT shifts to 9:00 ET in summer.
-    # If you want it locked to 9 AM Eastern regardless of DST, pick one.
-    - cron: '0 13 * * *'
+    # 06:47 UTC = 1:47 AM Eastern in winter (EST), 2:47 AM in summer (EDT).
+    # GitHub starts scheduled runs here 5 to 10 hours late, so this lands the
+    # video around the morning (the old 9 AM slot was landing mid afternoon to
+    # evening). Off the hour on purpose: GitHub is busiest, and slowest, at :00.
+    # Ninety minutes after the Tuesday blog run so the two rarely push at once.
+    - cron: '47 6 * * *'
   workflow_dispatch: {}  # lets you trigger from the GitHub UI any time
 
 permissions:
