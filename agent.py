@@ -3,8 +3,9 @@ agent.py — Travis Dixon Content Agent
 --------------------------------------
 Runs automatically every day.
 Each run:
-  1. Generates a coaching tip (Anthropic Claude, dedupes against last 20)
-  2. Renders a branded 9:16 video (Remotion)
+  1. Generates a coaching tip (dedupes against every past post)
+  2. Renders a branded 9:16 video (Remotion): Coach Tee's hook, the couple,
+     the one thing to do, the ask
   3. Saves video + caption to output/ folder
   4. Publishes to Instagram Reels + Facebook Page via Meta Graph API
 
@@ -39,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).parent / "tools"))
 from generate_content import generate_content, headline_already_posted
 from render_video import render_video
 from blog_promo import get_blog_promo
-from spoken_cta import voiceover_script, coach_script_after_scene
+from spoken_cta import voiceover_script, hook_first_script
 
 POST_TIME = os.getenv("POST_TIME", "10:00")
 LOG_FILE  = Path(__file__).parent / "post_log.json"
@@ -85,6 +86,7 @@ def save_post_log(count: int, content: dict, video_path: str, caption_path: str,
         "category": content.get("category"),
         "tip": content.get("tip"),
         "hook": content.get("hook"),
+        "side": content.get("side"),
         "video": video_path,
         "caption_file": caption_path,
     }
@@ -120,18 +122,20 @@ def coach_voiceover(script: str):
 
 
 def scene_voiceover(content: dict, post_count: int):
-    """Logic and Harmony's lines followed by Coach Tee. Returns
-    (path, duration_s, captions, scene_end_s), or None when any part fails, in
-    which case the caller makes the classic video without the scene."""
+    """Coach Tee's hook, then Logic and Harmony's lines, then the rest of Coach
+    Tee. Returns (path, duration_s, captions, scene_start_s, scene_end_s), or
+    None when any part fails, in which case the caller makes the classic video
+    without the scene."""
     try:
-        from scene_voice import speak_scene, join_scene_and_coach
+        from scene_voice import speak_scene, join_hook_scene_coach
         spoken = speak_scene(content["scene"])
         if not spoken:
             return None
-        coach = coach_voiceover(coach_script_after_scene(content, post_count))
+        script, hook_words = hook_first_script(content, post_count)
+        coach = coach_voiceover(script)
         if not coach:
             return None
-        return join_scene_and_coach(*spoken, *coach)
+        return join_hook_scene_coach(*spoken, *coach, hook_words)
     except Exception as e:
         print(f"[agent] Scene voiceover skipped ({type(e).__name__}: {e})")
         return None
@@ -178,14 +182,16 @@ def run_pipeline(preview: bool = False):
     print(f"[agent] Category : {content['category']}")
     print(f"[agent] Tip      : {content['tip']}")
 
-    # Step 1.5: Voiceover. When the tip came with a scene, Logic and Harmony
-    # speak first and Coach Tee answers. If any part of that fails, the scene is
-    # dropped and the classic voiceover (hook + script + spoken CTA) is used.
-    voiceover_path, voiceover_duration, captions, scene_end = None, None, None, None
+    # Step 1.5: Voiceover. Coach Tee opens with the hook, Logic and Harmony show
+    # the problem, then Coach Tee gives the one thing to do. If any part of the
+    # scene fails it is dropped and the classic voiceover (hook + script +
+    # spoken ask) is used, which also opens on the hook.
+    voiceover_path, voiceover_duration, captions = None, None, None
+    scene_start, scene_end = None, None
     if content.get("scene"):
         joined = scene_voiceover(content, post_count)
         if joined:
-            voiceover_path, voiceover_duration, captions, scene_end = joined
+            voiceover_path, voiceover_duration, captions, scene_start, scene_end = joined
         else:
             print("[agent] Making today's video without the scene.")
             content["scene"] = None
@@ -203,6 +209,7 @@ def run_pipeline(preview: bool = False):
                                   audio_path=voiceover_path,
                                   audio_duration=voiceover_duration,
                                   captions=captions,
+                                  scene_start=scene_start,
                                   scene_end=scene_end)
     except Exception as e:
         record_failure("render_video", e)

@@ -18,9 +18,31 @@ REMOTION_DIR = Path(__file__).parent.parent / "remotion"
 OUTPUT_DIR   = Path(__file__).parent.parent / "output"
 
 
+def build_props(content: dict, audio_src: str | None, captions: list | None,
+                duration_frames: int, scene_start: float | None = None,
+                scene_end: float | None = None) -> dict:
+    """What the Remotion video is given. The scene times are passed only when
+    there is a voiceover with captions and the content has a scene."""
+    has_scene = bool(audio_src and captions and content.get("scene"))
+    return {
+        "audioSrc":         audio_src,
+        "captions":         captions if audio_src else None,
+        "durationInFrames": duration_frames,
+        "sceneStart":       scene_start if has_scene else None,
+        "sceneEnd":         scene_end if has_scene else None,
+        "category":     content.get("category", "COACHING TIP"),
+        "tip":          content.get("tip", ""),
+        "hook":         content.get("hook") or "",
+        "website":      os.getenv("COACHING_WEBSITE", "travisdixoncoaching.com"),
+        "coachName":    os.getenv("COACHING_NAME", "Travis Dixon Coaching"),
+        "bookLink":     os.getenv("BOOK_LINK", "https://www.amazon.com/dp/B0GPSNXGY8"),
+        "calendlyLink": os.getenv("CALENDLY_LINK", "https://calendly.com/travd40/15-minute-strategy-call"),
+    }
+
+
 def render_video(content: dict, output_filename: str = None, audio_path: str = None,
                  audio_duration: float = None, captions: list | None = None,
-                 scene_end: float | None = None) -> str:
+                 scene_start: float | None = None, scene_end: float | None = None) -> str:
     """
     Renders a coaching tip video using Remotion.
 
@@ -29,8 +51,9 @@ def render_video(content: dict, output_filename: str = None, audio_path: str = N
         output_filename: optional filename; auto-generated if not provided
         captions: optional [{"text", "start", "end"}] phrases (seconds) shown in
             sync with the voiceover; without them the video shows the tip
-        scene_end: seconds at which Logic and Harmony's opening scene ends and
-            Coach Tee takes over; None for the classic video with no scene
+        scene_start, scene_end: seconds at which Logic and Harmony's scene
+            starts (right after Coach Tee's opening hook) and ends; None for
+            the classic video with no scene
 
     Returns:
         Absolute path to the rendered MP4 file
@@ -57,19 +80,7 @@ def render_video(content: dict, output_filename: str = None, audio_path: str = N
         duration_frames = max(210, math.ceil((audio_duration + 1.2) * 30))
         print(f"[render] Voiceover: {audio_duration:.1f}s -> video {duration_frames/30:.1f}s")
 
-    props = {
-        "audioSrc":         audio_src,
-        "captions":         captions if audio_src else None,
-        "durationInFrames": duration_frames,
-        "sceneEnd":         scene_end if (audio_src and captions and content.get("scene")) else None,
-        "category":     content.get("category", "COACHING TIP"),
-        "tip":          content.get("tip", ""),
-        "hook":         content.get("hook") or "",
-        "website":      os.getenv("COACHING_WEBSITE", "travisdixoncoaching.com"),
-        "coachName":    os.getenv("COACHING_NAME", "Travis Dixon Coaching"),
-        "bookLink":     os.getenv("BOOK_LINK", "https://www.amazon.com/dp/B0GPSNXGY8"),
-        "calendlyLink": os.getenv("CALENDLY_LINK", "https://calendly.com/travd40/15-minute-strategy-call"),
-    }
+    props = build_props(content, audio_src, captions, duration_frames, scene_start, scene_end)
 
     props_path = REMOTION_DIR / "props.json"
     with open(props_path, "w", encoding="utf-8") as f:

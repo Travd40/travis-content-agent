@@ -1,50 +1,61 @@
 """
-spoken_cta.py: the one spoken ask that ends every video's voiceover.
+spoken_cta.py: what Coach Tee says, in the order he says it.
 
-Shorts viewers swipe past without seeing the channel page, so each video ends
-with a single clear ask. It alternates by post number between growing the
-audience (follow) and booking the free call (link on the channel).
-Set VOICEOVER_CTA to override the rotation with one fixed line.
+Viewers decide in the first two seconds, so every video opens with the hook:
+one hard line. The script follows, and one short ask ends it. The ask is the
+same on every post because the same video goes to YouTube, Instagram and
+Facebook. Set VOICEOVER_CTA to use a different line.
 """
 
 import os
+import re
 
-SPOKEN_CTAS = [
-    "Follow so you don't miss tomorrow's tip.",
-    "Want help with this? The free call link is on my channel.",
-]
+SPOKEN_CTA = "Subscribe and follow for the next one."
 
 
 def spoken_cta(post_number: int) -> str:
-    override = os.getenv("VOICEOVER_CTA")
-    if override:
-        return override
-    return SPOKEN_CTAS[post_number % len(SPOKEN_CTAS)]
+    return os.getenv("VOICEOVER_CTA") or SPOKEN_CTA
+
+
+def headline(tip: str) -> str:
+    """First sentence of a tip, without its full stop."""
+    return re.split(r"(?<=[.!?])\s", (tip or "").strip(), maxsplit=1)[0].rstrip(".")
+
+
+def _sentence(text: str) -> str:
+    text = " ".join(text.split())
+    return text if text[-1:] in ".!?" else text + "."
 
 
 def voiceover_script(content: dict, post_number: int) -> str:
-    """Hook question first (the first ~2 seconds), then the spoken script (or the
-    short tip when there is none), then the ask."""
+    """Hook first (the first ~2 seconds), then the spoken script (or the short
+    tip when there is none), then the ask."""
     body = content.get("script") or content["tip"]
     parts = [content.get("hook"), body, spoken_cta(post_number)]
     return " ... ".join(p for p in parts if p)
 
 
-SCENE_TURN = "Is this you?"
-
-
-def coach_script_after_scene(content: dict, post_number: int) -> str:
-    """What Coach Tee says once Logic and Harmony have spoken: the question to
-    the viewer, the spoken script (or the short tip), then the ask. The hook
-    question is not spoken here because the couple's lines are the hook."""
-    body = content.get("script") or content["tip"]
-    return " ... ".join([SCENE_TURN, body, spoken_cta(post_number)])
+def hook_first_script(content: dict, post_number: int) -> tuple[str, int]:
+    """Coach Tee's whole voiceover for a video with a scene, plus how many
+    words the opening hook has. The couple's lines are placed after those
+    words, so the video runs hook, couple, script, ask. With no hook the tip's
+    first sentence opens and the rest of the tip stands in for a missing
+    script, so nothing is said twice."""
+    hook = content.get("hook")
+    opening = _sentence(hook or headline(content["tip"]))
+    body = content.get("script")
+    if not body:
+        tip = " ".join(content["tip"].split())
+        body = tip if hook else tip[len(headline(tip)):].lstrip(". ")
+    parts = [opening, body, spoken_cta(post_number)]
+    return " ... ".join(p for p in parts if p), len(opening.split())
 
 
 if __name__ == "__main__":
     sample = {
-        "hook": "Why does he shut down every time we argue?",
-        "tip": "Schedule the hard conversation. Ambushing her with heavy topics guarantees she'll defend before she listens.",
+        "hook": "Your apology is a negotiation.",
+        "tip": "Say sorry, then stop. An apology with an explanation is a negotiation.",
+        "script": "Tonight, say sorry and stop talking. Let her answer before you add a word.",
     }
-    for n in (0, 1):
-        print(voiceover_script(sample, n))
+    print(voiceover_script(sample, 0))
+    print(hook_first_script(sample, 0))

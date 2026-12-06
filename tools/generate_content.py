@@ -1,7 +1,7 @@
 """
 generate_content.py
 Uses an AI model (free Gemini by default, see llm.py) to generate a branded coaching tip for Travis Dixon.
-Returns: { category, hook, tip, script, caption, hashtags }
+Returns: { category, hook, tip, script, scene, caption, hashtags, side }
 """
 
 import os
@@ -99,7 +99,7 @@ def _hook_key(hook) -> str:
 
 
 def _past_hooks() -> list[str]:
-    """Every distinct opening question ever posted, oldest first. The hook is
+    """Every distinct opening line ever posted, oldest first. The hook is
     spoken first and becomes the YouTube title, so a repeat reads as a rerun
     even when the tip under it is new."""
     if not LOG_FILE.exists():
@@ -117,6 +117,18 @@ def _past_hooks() -> list[str]:
             seen.add(key)
             out.append(hook.strip())
     return out
+
+def _recent_hooks(n: int = 3) -> list:
+    """The hooks of the last n posts in order, None where a post had no hook."""
+    if not LOG_FILE.exists():
+        return []
+    try:
+        with open(LOG_FILE) as f:
+            history = json.load(f).get("history", [])
+        return [h.get("hook") for h in history[-n:]]
+    except Exception:
+        return []
+
 
 SYSTEM_PROMPT = """You are a content writer for Travis Dixon, a relationship coach.
 
@@ -136,56 +148,93 @@ WRITING RULES:
   "📞 Book your FREE 15-min strategy call: https://travisdixoncoaching.com/freecall\n📖 Get the book: https://www.amazon.com/dp/B0GPSNXGY8\n🌐 Visit: https://travisdixoncoaching.com"
 - The FREE call CTA must come FIRST — it's the primary action we want readers to take
 - Hashtags: 8-12 relevant tags for relationship coaching, men, couples, personal growth
-- The "hook" is the first thing spoken in the video (about 2 seconds): ONE short question, 10 words or fewer,
-  in the voice of someone struggling in their relationship, that the tip answers.
-  Examples: "Why does he shut down every time we argue?" / "Why does she bring up old fights?"
-- The "script" is what Travis SAYS in the video right after the hook: 55-85 words, 4-6 short spoken
-  sentences, first person, plain talk. Structure: name the real moment the viewer lives through,
-  say why it happens, then give ONE specific thing a trained partner does instead. It must expand
-  the tip, not repeat it word for word. No hashtags, emojis, links, or sign-off — the call to action
-  is added separately.
-- The "scene" opens the video before Travis speaks. It is a moment from a coaching session:
-  a married couple, Logic (the husband) and Harmony (the wife), sit with Coach Tee and say the
-  thing the tip answers. Write 2 or 3 lines, each 9 words or fewer, alternating speakers, in
-  plain spoken words a real couple would say. The viewer should think "that is us".
+- The "hook" is the first thing Coach Tee says and the first words on screen (about 2 seconds).
+  It is also the video's title. Write ONE hard line that makes a struggling partner stop
+  scrolling: 9 words or fewer and under 60 characters. The request says whether today's hook
+  is a statement or a question; on most days it is a blunt statement with no question mark.
+  Examples: "Your apology is a negotiation." / "Stop defending yourself mid-argument." /
+  "Silence is not the same as peace."
+- The "scene" comes right after the hook. It is a moment from a coaching session: a married
+  couple, Logic (the husband) and Harmony (the wife), sit with Coach Tee and say the thing the
+  hook is about. Write exactly 2 lines, each 9 words or fewer, one from each of them, in plain
+  spoken words a real couple would say. The viewer should think "that is us".
   Example: Harmony: "I'm done." Logic: "Why? What did I do?"
   Rules for the scene: either one may be the partner who is struggling, so vary who starts and
   who is in the wrong from day to day. No yelling, insults, threats, profanity or anything
   physical. Never make either of them look stupid. Coach Tee does not speak in the scene.
+- The "script" is what Coach Tee says after the couple: 18-26 words, 2 short spoken sentences,
+  plain talk, speaking to the viewer as "you". Give ONE specific thing to do tonight. It must
+  not repeat the hook or the tip word for word. No hashtags, emojis, links, or sign-off: the
+  call to action is added separately.
 
 Return ONLY valid JSON in this exact format, no extra text:
 {
   "category": "CATEGORY NAME",
-  "hook": "Question a struggling partner would ask, 10 words max?",
+  "hook": "The hard line that opens the video, 9 words max",
   "tip": "The short tip that appears on video (12-18 words)",
-  "script": "What Travis says after the hook (55-85 words)",
+  "script": "The one thing to do tonight (18-26 words)",
   "scene": [{"speaker": "harmony", "line": "..."}, {"speaker": "logic", "line": "..."}],
   "caption": "Instagram/TikTok caption with CTA",
   "hashtags": "#tag1 #tag2 #tag3"
 }"""
 
 
-def clean_hook(hook) -> str | None:
-    """A usable opening question, or None so the video simply starts on the tip."""
+HOOK_MAX_CHARS = 60
+HOOK_MAX_WORDS = 10
+SCRIPT_MIN_WORDS = 8
+SCRIPT_MAX_WORDS = 34
+
+
+def is_question(hook) -> bool:
+    return isinstance(hook, str) and hook.strip().strip('"').strip().endswith("?")
+
+
+def clean_hook(hook, allow_question: bool = True) -> str | None:
+    """A usable opening line, or None so the video opens on the tip's first
+    sentence. It is spoken first and is the YouTube title, so it must be short.
+    A question is only usable on a question day."""
     if not isinstance(hook, str):
         return None
-    hook = hook.strip().strip('"').strip()
-    if not hook.endswith("?") or len(hook.split()) > 12:
+    hook = " ".join(hook.split()).strip('"').strip()
+    if not hook or len(hook) > HOOK_MAX_CHARS or len(hook.split()) > HOOK_MAX_WORDS:
+        return None
+    if is_question(hook) and not allow_question:
         return None
     return hook
 
 
+def question_allowed(recent_hooks: list) -> bool:
+    """No more than one question in every four videos: a question hook is
+    allowed only when none of the last three hooks was one."""
+    return not any(is_question(h) for h in recent_hooks[-3:])
+
+
+def side_for(post_number: int) -> str:
+    """Whose side the video is told from. It alternates so the channel speaks
+    to men one post and to women the next."""
+    return "his" if post_number % 2 == 0 else "hers"
+
+
 def clean_script(script) -> str | None:
-    """The spoken body, or None so the voiceover falls back to the short tip."""
+    """What Coach Tee says after the couple, or None so the voiceover falls
+    back to the short tip. Too long is cut back to whole sentences so the
+    video stays near 20 seconds."""
     if not isinstance(script, str):
         return None
     script = " ".join(script.split())
-    if len(script.split()) < 25:
-        return None
     words = script.split()
-    if len(words) > 110:
-        script = " ".join(words[:110]).rstrip(",;:") + "."
-    return script
+    if len(words) < SCRIPT_MIN_WORDS:
+        return None
+    if len(words) <= SCRIPT_MAX_WORDS:
+        return script
+    kept = []
+    for sentence in re.split(r"(?<=[.!?])\s", script):
+        if len(" ".join(kept + [sentence]).split()) > SCRIPT_MAX_WORDS:
+            break
+        kept.append(sentence)
+    if kept:
+        return " ".join(kept)
+    return " ".join(words[:SCRIPT_MAX_WORDS]).rstrip(",;:") + "."
 
 
 SCENE_SPEAKERS = ("logic", "harmony")
@@ -258,6 +307,26 @@ def generate_content(post_number: int = 0, topic: str | None = None) -> dict:
             f"Return valid JSON only, no markdown, no extra text."
         )
 
+    side = side_for(post_number)
+    allow_question = question_allowed(_recent_hooks())
+    if side == "his":
+        user_prompt += (
+            "\n\nToday's video is told from his side: it speaks to the husband or boyfriend "
+            "who is struggling, and the hook is about what he does or what she needs from him."
+        )
+    else:
+        user_prompt += (
+            "\n\nToday's video is told from her side: it speaks to the wife or girlfriend "
+            "who is struggling, and the hook is about what she does or what he needs from her."
+        )
+    if allow_question:
+        user_prompt += (
+            "\n\nToday's hook is a question a struggling partner would type into a search box, "
+            "such as \"Why does he go quiet when I cry?\""
+        )
+    else:
+        user_prompt += "\n\nToday's hook must be a statement. No question mark."
+
     past = _past_headlines()
     if past:
         used = "\n".join(f"  - {h}" for h in past)
@@ -271,8 +340,8 @@ def generate_content(post_number: int = 0, topic: str | None = None) -> dict:
     if past_hooks:
         asked = "\n".join(f"  - {h}" for h in past_hooks)
         user_prompt += (
-            f"\n\nThese hook questions have ALREADY opened a video. The new hook must ask "
-            f"something different, not the same question reworded:\n{asked}"
+            f"\n\nThese hooks have ALREADY opened a video. The new hook must say "
+            f"something different, not the same line reworded:\n{asked}"
         )
     used_hook_keys = {_hook_key(h) for h in past_hooks}
 
@@ -288,7 +357,8 @@ def generate_content(post_number: int = 0, topic: str | None = None) -> dict:
         hook = content.get("hook") or ""
         headline_repeat = _headline_key(headline) in used_keys
         hook_repeat = bool(hook) and _hook_key(hook) in used_hook_keys
-        if not headline_repeat and not hook_repeat:
+        wrong_form = is_question(hook) and not allow_question
+        if not headline_repeat and not hook_repeat and not wrong_form:
             break
         if headline_repeat:
             print(f"[generate_content] Headline already posted ({headline!r}), regenerating "
@@ -302,7 +372,14 @@ def generate_content(post_number: int = 0, topic: str | None = None) -> dict:
                   f"({attempt}/{MAX_FRESH_TRIES})...", flush=True)
             user_prompt += (
                 f"\n\nYour last hook \"{hook}\" already opened a video. "
-                f"Ask a different question."
+                f"Write a different one."
+            )
+        if wrong_form:
+            print(f"[generate_content] Hook is a question on a statement day ({hook!r}), "
+                  f"regenerating ({attempt}/{MAX_FRESH_TRIES})...", flush=True)
+            user_prompt += (
+                f"\n\nYour last hook \"{hook}\" was a question. Today's hook must be a "
+                f"statement with no question mark."
             )
 
     # Trim tip if too long
@@ -310,13 +387,14 @@ def generate_content(post_number: int = 0, topic: str | None = None) -> dict:
     if len(words) > 20:
         content["tip"] = " ".join(words[:18])
 
-    content["hook"] = clean_hook(content.get("hook"))
+    content["hook"] = clean_hook(content.get("hook"), allow_question)
     if content["hook"] and _hook_key(content["hook"]) in used_hook_keys:
         # Still a repeat after every retry: start the video on the tip instead.
         print(f"[generate_content] Dropping repeated hook ({content['hook']!r})", flush=True)
         content["hook"] = None
     content["script"] = clean_script(content.get("script"))
     content["scene"] = clean_scene(content.get("scene"))
+    content["side"] = side
 
     return content
 

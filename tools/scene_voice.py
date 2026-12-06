@@ -1,8 +1,8 @@
 """
 scene_voice.py
-Free voices for Logic and Harmony, the couple who open each video in a short
-coaching session scene, plus the join that puts their lines in front of Coach
-Tee's voiceover.
+Free voices for Logic and Harmony, the couple in each video's short coaching
+session scene, plus the join that places their lines right after Coach Tee's
+opening hook: hook, couple, then the rest of what Coach Tee says.
 
 The couple speak with Kokoro (open source, Apache 2.0), which runs on the
 GitHub Actions CPU runner with no API key or credits. The two model files are
@@ -37,7 +37,8 @@ VOICES_FILE = "voices-v1.0.bin"
 
 DEFAULT_VOICES = {"logic": "am_michael", "harmony": "af_heart"}
 LINE_GAP_S = 0.45        # pause between the couple's lines
-HANDOFF_GAP_S = 0.7      # pause before Coach Tee speaks
+HOOK_GAP_S = 0.3         # pause between Coach Tee's hook and the couple
+AFTER_SCENE_GAP_S = 0.45 # pause before Coach Tee speaks again
 SAMPLE_RATE = 24000
 
 
@@ -132,31 +133,69 @@ def _speak_scene_in(python: str, scene: list[dict], filename: str):
         return None
 
 
-def join_scene_and_coach(scene_wav: str, scene_duration: float, scene_captions: list[dict],
-                         coach_audio: str, coach_duration: float, coach_captions: list[dict] | None,
-                         filename: str = "voiceover_scene.mp3"):
-    """Put the couple's lines in front of Coach Tee's voiceover.
-    Returns (mp3_path, duration_s, captions, scene_end_s) or None. Coach Tee's
-    captions are moved later by the length of the scene plus the pause."""
+def hook_cut(coach_captions: list[dict] | None, hook_words: int):
+    """Where Coach Tee's opening hook ends inside his voiceover.
+    Returns (k, cut_s): the first k captions are the hook and cut_s is the
+    middle of the pause after it. None when the hook does not end exactly on a
+    caption edge, or when nothing is said after it."""
+    seen = 0
+    for k, cap in enumerate(coach_captions or [], start=1):
+        seen += len(cap["text"].split())
+        if seen == hook_words:
+            if k == len(coach_captions):
+                return None
+            return k, round((cap["end"] + coach_captions[k]["start"]) / 2, 3)
+        if seen > hook_words:
+            return None
+    return None
+
+
+def hook_first_captions(scene_captions: list[dict], coach_captions: list[dict],
+                        k: int, cut: float, scene_duration: float):
+    """Captions for hook, couple, rest of Coach Tee, in that order.
+    Returns (captions, scene_start_s, scene_end_s)."""
+    scene_start = round(cut + HOOK_GAP_S, 3)
+    scene_end = round(scene_start + scene_duration + AFTER_SCENE_GAP_S, 3)
+    captions = [{**c, "speaker": "coach"} for c in coach_captions[:k]]
+    for c in scene_captions:
+        captions.append({**c, "start": round(c["start"] + scene_start, 3),
+                         "end": round(c["end"] + scene_start, 3)})
+    for c in coach_captions[k:]:
+        captions.append({**c, "start": round(c["start"] - cut + scene_end, 3),
+                         "end": round(c["end"] - cut + scene_end, 3), "speaker": "coach"})
+    return captions, scene_start, scene_end
+
+
+def join_hook_scene_coach(scene_wav: str, scene_duration: float, scene_captions: list[dict],
+                          coach_audio: str, coach_duration: float, coach_captions: list[dict] | None,
+                          hook_words: int, filename: str = "voiceover_scene.mp3"):
+    """Place the couple's lines right after Coach Tee's opening hook.
+    Returns (mp3_path, duration_s, captions, scene_start_s, scene_end_s) or
+    None, in which case the agent makes the video without the scene."""
     try:
+        found = hook_cut(coach_captions, hook_words)
+        if not found:
+            print("[scene] Could not find the end of the hook in the voiceover.")
+            return None
+        k, cut = found
+        captions, scene_start, scene_end = hook_first_captions(
+            scene_captions, coach_captions, k, cut, scene_duration)
         out_path = OUTPUT_DIR / filename
-        offset = scene_duration + HANDOFF_GAP_S
         graph = (
-            f"[0:a]loudnorm=I=-16:TP=-1.5,aresample=44100,apad=pad_dur={HANDOFF_GAP_S}[s];"
-            f"[1:a]aresample=44100[c];"
-            f"[s][c]concat=n=2:v=0:a=1[out]"
+            f"[1:a]aresample=44100,asplit=2[c1][c2];"
+            f"[c1]atrim=end={cut},asetpts=PTS-STARTPTS,apad=pad_dur={HOOK_GAP_S}[hook];"
+            f"[0:a]loudnorm=I=-16:TP=-1.5,aresample=44100,apad=pad_dur={AFTER_SCENE_GAP_S}[s];"
+            f"[c2]atrim=start={cut},asetpts=PTS-STARTPTS[rest];"
+            f"[hook][s][rest]concat=n=3:v=0:a=1[out]"
         )
+        OUTPUT_DIR.mkdir(exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", scene_wav, "-i", coach_audio,
                         "-filter_complex", graph, "-map", "[out]", "-ac", "1",
                         "-b:a", "128k", str(out_path)],
                        check=True, timeout=120)
-        captions = list(scene_captions)
-        for c in coach_captions or []:
-            captions.append({**c, "start": round(c["start"] + offset, 3),
-                             "end": round(c["end"] + offset, 3), "speaker": "coach"})
-        duration = round(offset + coach_duration, 3)
-        print(f"[scene] Scene + Coach Tee voiceover ready: {out_path} ({duration:.1f}s)")
-        return str(out_path), duration, captions, round(offset, 3)
+        duration = round(coach_duration + HOOK_GAP_S + scene_duration + AFTER_SCENE_GAP_S, 3)
+        print(f"[scene] Hook, scene and Coach Tee voiceover ready: {out_path} ({duration:.1f}s)")
+        return str(out_path), duration, captions, scene_start, scene_end
     except Exception as e:
         print(f"[scene] Could not join the scene to the voiceover ({type(e).__name__}: {e}).")
         return None
