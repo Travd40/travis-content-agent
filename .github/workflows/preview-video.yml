@@ -12,6 +12,8 @@ on:
       - tools/spoken_cta.py
       - tools/render_video.py
       - tools/chatterbox_tts.py
+      - tools/youtube_publish.py
+      - tests/**
       - remotion/**
       - requirements-scene.txt
       - .github/workflows/preview-video.yml
@@ -37,6 +39,11 @@ jobs:
 
       - name: Install Python deps
         run: pip install -r requirements.txt
+
+      - name: Run the tests
+        run: |
+          pip install pytest
+          python -m pytest -q
 
       # Travis's cloned voice (tools/chatterbox_tts.py). CPU-only torch first so
       # pip doesn't download the multi-GB CUDA build. If this fails the agent

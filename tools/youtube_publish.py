@@ -20,18 +20,22 @@ import re
 import time
 from pathlib import Path
 
-MAX_TITLE = 100
+from spoken_cta import headline
+
+MAX_TITLE = 60
 
 
 # ---------------------------------------------------------------------------
 # Metadata builders — pure functions so they're trivially unit-testable.
 # ---------------------------------------------------------------------------
 def build_title(tip: str, hook: str | None = None) -> str:
-    """Hook question (what a struggling viewer would search) → YouTube title,
-    falling back to the tip; capped at 100 chars on a word boundary."""
-    t = " ".join((hook or tip).split())
-    if len(t) <= MAX_TITLE:
-        return t
+    """The hook (the hard line that opens the video) → YouTube title, falling
+    back to the tip's first sentence; never past 60 chars, cut on a word
+    boundary. A statement loses its full stop, a question keeps its mark."""
+    for candidate in (hook, headline(tip)):
+        t = " ".join((candidate or "").split()).rstrip(".")
+        if t and len(t) <= MAX_TITLE:
+            return t
     cut = t[: MAX_TITLE - 1]
     if " " in cut:
         cut = cut[: cut.rfind(" ")]
