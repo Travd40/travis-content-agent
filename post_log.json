@@ -1,5 +1,5 @@
 {
-  "total_posts": 209,
+  "total_posts": 210,
   "history": [
     {
       "post_number": 1,
@@ -4041,6 +4041,28 @@
       "youtube_result": {
         "video_id": "f-i5jY0VM_s",
         "url": "https://www.youtube.com/watch?v=f-i5jY0VM_s"
+      }
+    },
+    {
+      "post_number": 210,
+      "timestamp": "2026-12-10T23:45:56.764296",
+      "category": "MEN'S COACHING",
+      "tip": "Watch how you tease her in public. The joke you forget becomes the wound she replays alone.",
+      "hook": "Why does she look hurt when I joke around her friends?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0210_MENS_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0210_MENS_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AJHpidgP1QbnbglE5W4kacg\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AhslTwgAp7gTOJ01qlozCZO\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0210_MENS_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "tegPEjS6kk0",
+        "url": "https://www.youtube.com/watch?v=tegPEjS6kk0"
       }
     }
   ]
