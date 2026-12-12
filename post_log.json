@@ -1,5 +1,5 @@
 {
-  "total_posts": 210,
+  "total_posts": 211,
   "history": [
     {
       "post_number": 1,
@@ -4063,6 +4063,28 @@
       "youtube_result": {
         "video_id": "tegPEjS6kk0",
         "url": "https://www.youtube.com/watch?v=tegPEjS6kk0"
+      }
+    },
+    {
+      "post_number": 211,
+      "timestamp": "2026-12-12T00:02:54.094095",
+      "category": "COUPLES COACHING",
+      "tip": "Any apology followed by an explanation becomes a quiet argument she now has to fight.",
+      "hook": "Why does my apology make her roll her eyes?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0211_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0211_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AhTVlajJ-yyoGWgWKh7vjjV\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A5IIfysDyuxwKTUQKWWCGSi\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0211_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "eMNYlS4p4Fo",
+        "url": "https://www.youtube.com/watch?v=eMNYlS4p4Fo"
       }
     }
   ]
