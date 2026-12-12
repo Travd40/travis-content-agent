@@ -1,5 +1,5 @@
 {
-  "total_posts": 211,
+  "total_posts": 212,
   "history": [
     {
       "post_number": 1,
@@ -4085,6 +4085,28 @@
       "youtube_result": {
         "video_id": "eMNYlS4p4Fo",
         "url": "https://www.youtube.com/watch?v=eMNYlS4p4Fo"
+      }
+    },
+    {
+      "post_number": 212,
+      "timestamp": "2026-12-12T22:55:43.427393",
+      "category": "TRUST & SAFETY",
+      "tip": "Arrive the same man twice. She can't trust what she can't predict from one day to the next.",
+      "hook": "Why does she brace every time I walk in?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0212_TRUST_and_SAFETY.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0212_TRUST_and_SAFETY_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AM3c6s2MMrtsO4BNs-6Pi6J\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ArHb8Oypy_9BijuKfwfS1gB\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0212_TRUST_and_SAFETY.mp4"
+      },
+      "youtube_result": {
+        "video_id": "j0b4O-P0Ayc",
+        "url": "https://www.youtube.com/watch?v=j0b4O-P0Ayc"
       }
     }
   ]
