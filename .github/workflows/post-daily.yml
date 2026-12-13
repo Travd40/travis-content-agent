@@ -102,6 +102,8 @@ jobs:
           fi
 
       - name: Pull topics queued by the YouTube agent (coaching site repo)
+        env:
+          SITE_PUSH_TOKEN: ${{ secrets.SITE_PUSH_TOKEN }}
         run: python tools/pull_topics.py
 
       - name: Run agent
