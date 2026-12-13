@@ -11,6 +11,7 @@ the "seen" set below is what prevents repeats.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -18,8 +19,18 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 QUEUE = ROOT / "topic_queue.json"
 SEEN = ROOT / "topics_seen.json"
-SOURCE = ("https://raw.githubusercontent.com/Travd40/travis_coaching_site/main/"
-          "agents/youtube/topics_for_content_bot.json")
+# The site repo is private, so read the file through the contents API with the
+# same token the blog run uses (SITE_PUSH_TOKEN). Without a token the read 404s.
+SOURCE = ("https://api.github.com/repos/Travd40/travis_coaching_site/contents/"
+          "agents/youtube/topics_for_content_bot.json?ref=main")
+
+
+def _request() -> urllib.request.Request:
+    headers = {"Accept": "application/vnd.github.raw", "User-Agent": "travis-content-agent"}
+    token = os.environ.get("SITE_PUSH_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return urllib.request.Request(SOURCE, headers=headers)
 
 
 def _load_list(path: Path) -> list[str]:
@@ -54,7 +65,7 @@ def merge(incoming: list[str], queue: list[str], seen: list[str]) -> tuple[list[
 
 def main() -> int:
     try:
-        with urllib.request.urlopen(SOURCE, timeout=30) as r:
+        with urllib.request.urlopen(_request(), timeout=30) as r:
             incoming = json.loads(r.read().decode())
         incoming = [t for t in incoming if isinstance(t, str)] if isinstance(incoming, list) else []
     except Exception as exc:  # noqa: BLE001  never block the daily post over this
