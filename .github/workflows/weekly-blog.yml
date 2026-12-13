@@ -14,9 +14,12 @@ name: Weekly Blog Post
 
 on:
   schedule:
-    # 12:00 UTC on Tuesdays = 8 AM Eastern in summer (EDT), 7 AM in winter (EST).
-    # An hour ahead of the daily post so the two runs don't push at once.
-    - cron: '0 12 * * 2'
+    # 05:17 UTC on Tuesdays = 12:17 AM Eastern in winter (EST), 1:17 AM in summer (EDT).
+    # GitHub starts scheduled runs 5 to 10 hours late here (once almost a day),
+    # so starting just after midnight Eastern keeps the article on Tuesday.
+    # Off the hour on purpose: GitHub is busiest, and slowest, at :00.
+    # Not before 05:00 UTC, or an on-time run would date the post Monday.
+    - cron: '17 5 * * 2'
   workflow_dispatch:
     inputs:
       topic:
