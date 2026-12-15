@@ -1,5 +1,5 @@
 {
-  "total_posts": 213,
+  "total_posts": 214,
   "history": [
     {
       "post_number": 1,
@@ -4129,6 +4129,28 @@
       "youtube_result": {
         "video_id": "82iIASLtMGo",
         "url": "https://www.youtube.com/watch?v=82iIASLtMGo"
+      }
+    },
+    {
+      "post_number": 214,
+      "timestamp": "2026-12-15T02:59:23.496893",
+      "category": "MEN'S COACHING",
+      "tip": "Deposit before you withdraw. She can't fund another hard conversation when her account is already empty.",
+      "hook": "Why does she look drained before I even start talking?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0214_MENS_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0214_MENS_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AynljCWUMfjgYwNFI4nYhV9\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ARO1gxy4zi_9782KsgN36t2\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0214_MENS_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "cGtKf-IPXH8",
+        "url": "https://www.youtube.com/watch?v=cGtKf-IPXH8"
       }
     }
   ]
