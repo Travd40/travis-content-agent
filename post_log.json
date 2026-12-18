@@ -1,5 +1,5 @@
 {
-  "total_posts": 215,
+  "total_posts": 216,
   "history": [
     {
       "post_number": 1,
@@ -4173,6 +4173,29 @@
       "youtube_result": {
         "video_id": "9dbpyCE1GZY",
         "url": "https://www.youtube.com/watch?v=9dbpyCE1GZY"
+      }
+    },
+    {
+      "post_number": 216,
+      "timestamp": "2026-12-18T13:30:13.820303",
+      "category": "COUPLES COACHING",
+      "tip": "Chasing equal effort breeds resentment. Give 100 percent to the partnership, not 50 to a scoreboard.",
+      "hook": "Equal effort still ends in divorce.",
+      "side": null,
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0216_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0216_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AnKXm6EwAGsf3ByHopwGC0H\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Awtwv33iMGEHThlyDsaMFVd\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0216_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "Sf6IpfJw1jA",
+        "url": "https://www.youtube.com/watch?v=Sf6IpfJw1jA"
       }
     }
   ]
