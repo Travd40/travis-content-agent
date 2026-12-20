@@ -1,5 +1,5 @@
 {
-  "total_posts": 216,
+  "total_posts": 217,
   "history": [
     {
       "post_number": 1,
@@ -4196,6 +4196,29 @@
       "youtube_result": {
         "video_id": "Sf6IpfJw1jA",
         "url": "https://www.youtube.com/watch?v=Sf6IpfJw1jA"
+      }
+    },
+    {
+      "post_number": 217,
+      "timestamp": "2026-12-20T12:58:06.035168",
+      "category": "COUPLES COACHING",
+      "tip": "When you dodge the small questions, she learns to stop asking the big ones.",
+      "hook": "She stopped asking because you stopped answering.",
+      "side": "his",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0217_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0217_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"ACArchLpN0mFWx1KKlksG5d\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AZdImGXp_ISPWL2U_k41AzA\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0217_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "OiXszPJ8nf4",
+        "url": "https://www.youtube.com/watch?v=OiXszPJ8nf4"
       }
     }
   ]
