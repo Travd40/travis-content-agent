@@ -88,9 +88,10 @@ function SpokenCaption({ captions, fps }) {
   );
 }
 
-// Logic and Harmony open the video in a coaching session. Each portrait starts
-// as a large card, and when Coach Tee takes over it shrinks to a small circle
-// beside the logo so the couple stay in view while he gives the tip.
+// Coach Tee's hook owns the first seconds. Then Logic and Harmony appear in a
+// coaching session: each portrait is a large card while they speak, and when
+// Coach Tee takes over again it shrinks to a small circle beside the logo so
+// the couple stay in view while he gives the tip.
 const COUPLE = {
   logic:   { name: 'Logic',   src: 'logic.jpg',   bigLeft: 50,  smallLeft: 230 },
   harmony: { name: 'Harmony', src: 'harmony.jpg', bigLeft: 560, smallLeft: 700 },
@@ -179,7 +180,7 @@ function SceneBubble({ line, fps }) {
   );
 }
 
-export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink, calendlyLink, audioSrc, captions, sceneEnd }) => {
+export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink, calendlyLink, audioSrc, captions, sceneStart, sceneEnd }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const allCaptions = Array.isArray(captions) ? captions : [];
@@ -191,6 +192,9 @@ export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink,
   captions = hasScene ? allCaptions.filter((c) => c.speaker === 'coach') : allCaptions;
   const hasCaptions = captions.length > 0;
   const tNow = frame / fps;
+  // The scene starts once Coach Tee has said the hook (0 = it opens the video)
+  const sceneBegin = hasScene && typeof sceneStart === 'number' && sceneStart > 0 ? sceneStart : 0;
+  const inScene = hasScene && tNow >= sceneBegin && tNow < sceneEnd;
   let sceneLine = null;
   for (const l of sceneLines) {
     if (l.start <= tNow && tNow < sceneEnd) sceneLine = l;
@@ -201,7 +205,9 @@ export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink,
   const shrink = hasScene
     ? interpolate(frame, [sceneEndFrame - 8, sceneEndFrame + 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
     : 1;
-  const coupleEnter = spring({ fps, frame: frame - 4, from: 0, to: 1, config: { damping: 16, stiffness: 110 } });
+  const sceneBeginFrame = Math.round(sceneBegin * fps);
+  const coupleEnter = frame < sceneBeginFrame - 6 ? 0
+    : spring({ fps, frame: frame - (sceneBeginFrame - 6), from: 0, to: 1, config: { damping: 16, stiffness: 110 } });
   // CTA fades in ~2s before the end, whatever the video length is
   const ctaStart = Math.max(150, durationInFrames - 60);
 
@@ -245,15 +251,17 @@ export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink,
   });
 
   // --- Travis's photo (bottom right) ---
-  const teeEnter = spring({ fps, frame: frame - 40, from: 0, to: 1, config: { damping: 14, stiffness: 90 } });
+  // With a scene Coach Tee speaks first, so he is on screen from the start
+  const teeDelay = hasScene ? 0 : 40;
+  const teeEnter = spring({ fps, frame: frame - teeDelay, from: 0, to: 1, config: { damping: 14, stiffness: 90 } });
   const teeBob = 6 * Math.sin(frame / 20);
   const teeY = interpolate(teeEnter, [0, 1], [280, 0]) + teeBob;
   const teeRot = 1.4 * Math.sin(frame / 26);
-  const teeOpacity = interpolate(frame, [40, 62], [0, 1], {
+  const teeOpacity = interpolate(frame, [teeDelay, teeDelay + 22], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const tagOpacity = interpolate(frame, [70, 90], [0, 1], {
+  const tagOpacity = interpolate(frame, [teeDelay + 30, teeDelay + 50], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -330,7 +338,7 @@ export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink,
           padding: '10px 32px',
           textTransform: 'uppercase',
         }}>
-          {hasScene && shrink < 0.5 ? 'In session with Coach Tee' : category}
+          {inScene && shrink < 0.5 ? 'In session with Coach Tee' : category}
         </div>
       </div>
 
@@ -339,7 +347,7 @@ export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink,
         <>
           <CouplePortrait who="logic" speaking={speakingNow === 'logic'} shrink={shrink} enter={coupleEnter} />
           <CouplePortrait who="harmony" speaking={speakingNow === 'harmony'} shrink={shrink} enter={coupleEnter} />
-          {shrink < 0.5 ? <SceneBubble line={sceneLine} fps={fps} /> : null}
+          {inScene && shrink < 0.5 ? <SceneBubble line={sceneLine} fps={fps} /> : null}
         </>
       ) : null}
 
@@ -355,7 +363,8 @@ export const CoachingTip = ({ category, tip, hook, website, coachName, bookLink,
         justifyContent: 'center',
       }}>
         {hasCaptions ? (
-          <SpokenCaption captions={captions} fps={fps} />
+          // Coach Tee's words give way to the couple's bubbles during the scene
+          inScene ? null : <SpokenCaption captions={captions} fps={fps} />
         ) : (
           <p style={{
             color: COLORS.offWhite,

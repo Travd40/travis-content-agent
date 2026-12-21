@@ -1,5 +1,5 @@
 {
-  "total_posts": 212,
+  "total_posts": 217,
   "history": [
     {
       "post_number": 1,
@@ -4107,6 +4107,118 @@
       "youtube_result": {
         "video_id": "j0b4O-P0Ayc",
         "url": "https://www.youtube.com/watch?v=j0b4O-P0Ayc"
+      }
+    },
+    {
+      "post_number": 213,
+      "timestamp": "2026-12-13T22:27:59.585544",
+      "category": "COUPLES COACHING",
+      "tip": "Close the loop she's still holding. Unfinished conversations don't disappear, they just move into her next reaction.",
+      "hook": "Why does she replay fights I thought we moved past?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0213_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0213_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AIwzkEJ8-B5MGLkusZ4JwFe\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AmaBd8D2sji97HBeVQsNFJi\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0213_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "82iIASLtMGo",
+        "url": "https://www.youtube.com/watch?v=82iIASLtMGo"
+      }
+    },
+    {
+      "post_number": 214,
+      "timestamp": "2026-12-15T02:59:23.496893",
+      "category": "MEN'S COACHING",
+      "tip": "Deposit before you withdraw. She can't fund another hard conversation when her account is already empty.",
+      "hook": "Why does she look drained before I even start talking?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0214_MENS_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0214_MENS_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AynljCWUMfjgYwNFI4nYhV9\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ARO1gxy4zi_9782KsgN36t2\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0214_MENS_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "cGtKf-IPXH8",
+        "url": "https://www.youtube.com/watch?v=cGtKf-IPXH8"
+      }
+    },
+    {
+      "post_number": 215,
+      "timestamp": "2026-12-16T02:47:28.298177",
+      "category": "COMMUNICATION",
+      "tip": "Let her finish the full sentence. Cutting her off tells her your reply matters more than her point.",
+      "hook": "Why does she get upset when I interrupt her?",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0215_COMMUNICATION.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0215_COMMUNICATION_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AARIOqmWo7zPeg3uRrn7Y8z\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ALKzlUS7393NsNrZBBRpHin\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0215_COMMUNICATION.mp4"
+      },
+      "youtube_result": {
+        "video_id": "9dbpyCE1GZY",
+        "url": "https://www.youtube.com/watch?v=9dbpyCE1GZY"
+      }
+    },
+    {
+      "post_number": 216,
+      "timestamp": "2026-12-18T13:30:13.820303",
+      "category": "COUPLES COACHING",
+      "tip": "Chasing equal effort breeds resentment. Give 100 percent to the partnership, not 50 to a scoreboard.",
+      "hook": "Equal effort still ends in divorce.",
+      "side": null,
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0216_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0216_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AnKXm6EwAGsf3ByHopwGC0H\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Awtwv33iMGEHThlyDsaMFVd\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0216_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "Sf6IpfJw1jA",
+        "url": "https://www.youtube.com/watch?v=Sf6IpfJw1jA"
+      }
+    },
+    {
+      "post_number": 217,
+      "timestamp": "2026-12-20T12:58:06.035168",
+      "category": "COUPLES COACHING",
+      "tip": "When you dodge the small questions, she learns to stop asking the big ones.",
+      "hook": "She stopped asking because you stopped answering.",
+      "side": "his",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0217_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0217_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"ACArchLpN0mFWx1KKlksG5d\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AZdImGXp_ISPWL2U_k41AzA\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0217_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "OiXszPJ8nf4",
+        "url": "https://www.youtube.com/watch?v=OiXszPJ8nf4"
       }
     }
   ]
