@@ -1,10 +1,14 @@
-"""Pull queued topics from the coaching site repo into topic_queue.json.
+"""Pull queued topics from the coaching site repo and the book into topic_queue.json.
 
 The YouTube agent in Travd40/travis_coaching_site writes buyer-matched topics to
 agents/youtube/topics_for_content_bot.json (a JSON list of strings). Each daily
 run of this bot appends any new entries to its own topic_queue.json, skipping
 ones already queued or already posted. Nothing is removed from the source file;
 the "seen" set below is what prevents repeats.
+
+Topics from Travis's book, I Am A Dog (book_topics.json in this repo), are woven
+in one for one with the site's topics, so the videos alternate between what the
+site's buyers ask and what the book teaches. Each book topic is used once.
 
     python tools/pull_topics.py          # prints how many topics were added
 """
@@ -19,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 QUEUE = ROOT / "topic_queue.json"
 SEEN = ROOT / "topics_seen.json"
+BOOK = ROOT / "book_topics.json"
 # The site repo is private, so read the file through the contents API with the
 # same token the blog run uses (SITE_PUSH_TOKEN). Without a token the read 404s.
 SOURCE = ("https://api.github.com/repos/Travd40/travis_coaching_site/contents/"
@@ -39,6 +44,17 @@ def _load_list(path: Path) -> list[str]:
         return [t for t in data if isinstance(t, str) and t.strip()] if isinstance(data, list) else []
     except (OSError, ValueError):
         return []
+
+
+def weave(site: list[str], book: list[str]) -> list[str]:
+    """Pure: alternate site and book topics, site first, keeping leftovers at the end."""
+    out: list[str] = []
+    for i in range(max(len(site), len(book))):
+        if i < len(site):
+            out.append(site[i])
+        if i < len(book):
+            out.append(book[i])
+    return out
 
 
 def merge(incoming: list[str], queue: list[str], seen: list[str]) -> tuple[list[str], list[str], int]:
@@ -69,8 +85,9 @@ def main() -> int:
             incoming = json.loads(r.read().decode())
         incoming = [t for t in incoming if isinstance(t, str)] if isinstance(incoming, list) else []
     except Exception as exc:  # noqa: BLE001  never block the daily post over this
-        print(f"pull_topics: could not fetch source ({exc}); skipping")
-        return 0
+        print(f"pull_topics: could not fetch site topics ({exc}); using book topics only")
+        incoming = []
+    incoming = weave(incoming, _load_list(BOOK))
     queue, seen, added = merge(incoming, _load_list(QUEUE), _load_list(SEEN))
     if added:
         QUEUE.write_text(json.dumps(queue, indent=2) + "\n")
