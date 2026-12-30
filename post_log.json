@@ -1,5 +1,5 @@
 {
-  "total_posts": 222,
+  "total_posts": 223,
   "history": [
     {
       "post_number": 1,
@@ -4334,6 +4334,29 @@
       "youtube_result": {
         "video_id": "cqZbsG_P2I8",
         "url": "https://www.youtube.com/watch?v=cqZbsG_P2I8"
+      }
+    },
+    {
+      "post_number": 223,
+      "timestamp": "2026-12-30T14:50:17.697284",
+      "category": "COMMUNICATION",
+      "tip": "When she says she has nothing left, stop pleading your case and start removing what drained her.",
+      "hook": "Is it too late if she's burnt out?",
+      "side": "his",
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0223_COMMUNICATION.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0223_COMMUNICATION_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"ATpDfBu-ivHltd4jj2_CSBs\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"A43mxXyybTH45VVm9RyqPSE\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0223_COMMUNICATION.mp4"
+      },
+      "youtube_result": {
+        "video_id": "RqyRCw4sFFc",
+        "url": "https://www.youtube.com/watch?v=RqyRCw4sFFc"
       }
     }
   ]
