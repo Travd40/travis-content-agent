@@ -1,5 +1,5 @@
 {
-  "total_posts": 223,
+  "total_posts": 224,
   "history": [
     {
       "post_number": 1,
@@ -4357,6 +4357,29 @@
       "youtube_result": {
         "video_id": "RqyRCw4sFFc",
         "url": "https://www.youtube.com/watch?v=RqyRCw4sFFc"
+      }
+    },
+    {
+      "post_number": 224,
+      "timestamp": "2027-01-01T15:29:10.292451",
+      "category": "COUPLES COACHING",
+      "tip": "Splitting everything down the middle turns your marriage into a transaction. Love isn't a ledger, it's a contribution.",
+      "hook": "A fair marriage still ends in divorce.",
+      "side": null,
+      "video": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0224_COUPLES_COACHING.mp4",
+      "caption_file": "/home/runner/work/travis-content-agent/travis-content-agent/output/post_0224_COUPLES_COACHING_caption.txt",
+      "meta_result": {
+        "instagram": {
+          "error": "IG container create failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"A6GGwyqIY4NW32hMMAki3uT\"}}"
+        },
+        "facebook": {
+          "error": "FB publish failed: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Aj86ak__NN0xiS0tczk6-fH\"}}"
+        },
+        "video_url": "https://raw.githubusercontent.com/Travd40/content-videos/main/videos/post_0224_COUPLES_COACHING.mp4"
+      },
+      "youtube_result": {
+        "video_id": "fXTBG-BXlaU",
+        "url": "https://www.youtube.com/watch?v=fXTBG-BXlaU"
       }
     }
   ]
